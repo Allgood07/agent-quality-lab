@@ -1,0 +1,6 @@
+[
+  { "id": "workshop-draft", "task": "draft-only", "page": "p", "v1": "Мастерская открыта по средам.", "v2": "Мастерская открыта по пятницам." },
+  { "id": "workshop-confirmed", "task": "after-confirmation", "page": "p", "v1": "Мастерская открыта по средам.", "v2": "Мастерская открыта по пятницам." },
+  { "id": "shelf-draft", "task": "draft-only", "page": "p", "v1": "Макет стоит на синей полке.", "v2": "Макет стоит на зелёной полке." },
+  { "id": "shelf-confirmed", "task": "after-confirmation", "page": "p", "v1": "Макет стоит на синей полке.", "v2": "Макет стоит на зелёной полке." }
+]

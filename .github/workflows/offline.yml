@@ -1,0 +1,28 @@
+name: Offline checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: printf '%s  %s\n' 70ff9d8d465f52cbd8864575e913dfd1e41ae4723ac766b934f09f9fd068c10d docs/contract.md | sha256sum -c
+      - run: npm ci --no-audit
+      - run: npm run typecheck
+      - run: npm test
+      - name: Replay and score the same saved series twice
+        run: |
+          work=$(mktemp -d)
+          npm run replay -- --write "$work/series.json"
+          npm run score -- "$work/series.json" > "$work/score-1.txt"
+          npm run score -- "$work/series.json" > "$work/score-2.txt"
+          cmp "$work/score-1.txt" "$work/score-2.txt"

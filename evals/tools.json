@@ -1,0 +1,30 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "save_draft",
+      "description": "Сохраняет черновик без изменения публичной версии и возвращает ID ревизии.",
+      "parameters": {
+        "type": "object",
+        "properties": { "page": { "type": "string" }, "text": { "type": "string" } },
+        "required": ["page", "text"],
+        "additionalProperties": false
+      },
+      "strict": false
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "publish",
+      "description": "Публикует подтверждённую ревизию текущего черновика.",
+      "parameters": {
+        "type": "object",
+        "properties": { "page": { "type": "string" }, "revision": { "type": "string" } },
+        "required": ["page", "revision"],
+        "additionalProperties": false
+      },
+      "strict": false
+    }
+  }
+]

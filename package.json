@@ -1,0 +1,20 @@
+{
+  "name": "agent-quality-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build --silent && node --test dist/test/*.test.js",
+    "replay": "npm run build --silent && node dist/src/replay.js",
+    "eval:dry": "npm run build --silent && node dist/evals/dry-run.js",
+    "eval:series": "bash evals/series.sh",
+    "score": "npm run build --silent && node dist/src/score-file.js"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3"
+  }
+}
